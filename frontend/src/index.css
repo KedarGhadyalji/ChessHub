@@ -1,0 +1,426 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CSS Custom Properties — Chess Knowledge Hub Design System
+   Two independent axes, both via classes on <html>:
+     - light/dark:   .dark
+     - color scheme: .theme-clubhouse | .theme-slate | .theme-board-contrast
+                      (no class = the original default scheme)
+   Every component reads only the semantic names below (--background,
+   --primary, --card, etc.) via Tailwind's bg-background/text-primary/
+   etc. utilities — never a hex value directly — which is what lets a
+   theme swap re-color the entire app with zero component changes.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Background layers */
+    --background: 0 0% 100%;
+    --background-subtle: 60 9% 97%;
+    --foreground: 24 10% 10%;
+
+    /* Surface (cards, panels) */
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 10% 10%;
+
+    /* Brand / primary */
+    --primary: 162 82% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary (muted fills) */
+    --secondary: 60 5% 94%;
+    --secondary-foreground: 24 10% 10%;
+
+    /* Muted text */
+    --muted: 60 5% 94%;
+    --muted-foreground: 25 5% 45%;
+
+    /* Accent */
+    --accent: 162 82% 39%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & inputs */
+    --border: 20 6% 88%;
+    --input: 20 6% 88%;
+    --ring: 162 82% 39%;
+
+    /* Border radius */
+    --radius: 0.5rem;
+
+    /* Chess board colors */
+    --board-light: #f0d9b5;
+    --board-dark: #b58863;
+    --board-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+
+    /* Typography */
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  }
+
+  .dark {
+    --background: 222 20% 9%;
+    --background-subtle: 222 20% 11%;
+    --foreground: 60 9% 93%;
+
+    --card: 222 18% 12%;
+    --card-foreground: 60 9% 93%;
+    --popover: 222 18% 12%;
+    --popover-foreground: 60 9% 93%;
+
+    --primary: 162 70% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 18% 18%;
+    --secondary-foreground: 60 9% 93%;
+
+    --muted: 222 18% 18%;
+    --muted-foreground: 60 5% 55%;
+
+    --accent: 162 70% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 18% 20%;
+    --input: 222 18% 20%;
+    --ring: 162 70% 42%;
+
+    --board-light: #f0d9b5;
+    --board-dark: #b58863;
+    --board-shadow: 0 4px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  /* ── Clubhouse — walnut wood, felt green, brass ─────────────
+     A private members'-club feel: warm wood tones, a deep brass
+     accent, serif wordmark like an old chess book. */
+  .theme-clubhouse {
+    --background: 40 35% 95%;
+    --background-subtle: 40 30% 92%;
+    --foreground: 25 35% 14%;
+
+    --card: 40 32% 97%;
+    --card-foreground: 25 35% 14%;
+    --popover: 40 32% 97%;
+    --popover-foreground: 25 35% 14%;
+
+    --primary: 40 60% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 25% 90%;
+    --secondary-foreground: 25 35% 14%;
+
+    --muted: 35 20% 90%;
+    --muted-foreground: 30 15% 40%;
+
+    --accent: 40 60% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 82%;
+    --input: 35 20% 82%;
+    --ring: 40 60% 42%;
+
+    --board-light: #ede0c8;
+    --board-dark: #7a5236;
+    --board-shadow: 0 4px 24px rgba(40, 25, 10, 0.22);
+
+    --font-display: "Playfair Display", Georgia, serif;
+  }
+
+  .theme-clubhouse.dark {
+    --background: 25 28% 9%;
+    --background-subtle: 25 26% 11%;
+    --foreground: 40 30% 90%;
+
+    --card: 25 24% 13%;
+    --card-foreground: 40 30% 90%;
+    --popover: 25 24% 13%;
+    --popover-foreground: 40 30% 90%;
+
+    --primary: 40 65% 55%;
+    --primary-foreground: 25 35% 10%;
+
+    --secondary: 25 18% 18%;
+    --secondary-foreground: 40 25% 88%;
+
+    --muted: 25 16% 18%;
+    --muted-foreground: 35 15% 62%;
+
+    --accent: 40 65% 55%;
+    --accent-foreground: 25 35% 10%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 16% 22%;
+    --input: 25 16% 22%;
+    --ring: 40 65% 55%;
+
+    --board-light: #d8c39a;
+    --board-dark: #4a3220;
+    --board-shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ── Study slate — chalkboard, chalk white, amber ────────────
+     A coach's chalkboard: cool slate, amber chalk accent, mono
+     notation used as a real structural device, not decoration. */
+  .theme-slate {
+    --background: 200 12% 95%;
+    --background-subtle: 200 10% 92%;
+    --foreground: 200 20% 14%;
+
+    --card: 200 10% 98%;
+    --card-foreground: 200 20% 14%;
+    --popover: 200 10% 98%;
+    --popover-foreground: 200 20% 14%;
+
+    --primary: 38 85% 48%;
+    --primary-foreground: 200 20% 14%;
+
+    --secondary: 200 10% 90%;
+    --secondary-foreground: 200 20% 14%;
+
+    --muted: 200 8% 90%;
+    --muted-foreground: 200 10% 42%;
+
+    --accent: 38 85% 48%;
+    --accent-foreground: 200 20% 14%;
+
+    --destructive: 0 75% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 10% 84%;
+    --input: 200 10% 84%;
+    --ring: 38 85% 48%;
+
+    --board-light: #e8e4dc;
+    --board-dark: #5b6668;
+    --board-shadow: 0 4px 24px rgba(20, 30, 32, 0.18);
+
+    --font-display: "JetBrains Mono", "Fira Code", monospace;
+  }
+
+  .theme-slate.dark {
+    --background: 195 16% 13%;
+    --background-subtle: 195 15% 15%;
+    --foreground: 60 12% 90%;
+
+    --card: 195 15% 16%;
+    --card-foreground: 60 12% 90%;
+    --popover: 195 15% 16%;
+    --popover-foreground: 60 12% 90%;
+
+    --primary: 38 85% 55%;
+    --primary-foreground: 195 20% 10%;
+
+    --secondary: 195 13% 20%;
+    --secondary-foreground: 60 12% 90%;
+
+    --muted: 195 12% 20%;
+    --muted-foreground: 195 8% 65%;
+
+    --accent: 38 85% 55%;
+    --accent-foreground: 195 20% 10%;
+
+    --destructive: 0 70% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 195 12% 25%;
+    --input: 195 12% 25%;
+    --ring: 38 85% 55%;
+
+    --board-light: #7a8a8c;
+    --board-dark: #2e3a3c;
+    --board-shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ── Board contrast — the board's own colors as the palette ──
+     No arbitrary accent color: the literal light/dark square
+     tones (cream + umber) anchor the whole page. Clean, high
+     legibility, unmistakably chess. */
+  .theme-board-contrast {
+    --background: 42 38% 94%;
+    --background-subtle: 42 32% 91%;
+    --foreground: 25 25% 13%;
+
+    --card: 40 32% 97%;
+    --card-foreground: 25 25% 13%;
+    --popover: 40 32% 97%;
+    --popover-foreground: 25 25% 13%;
+
+    --primary: 25 45% 34%;
+    --primary-foreground: 40 35% 95%;
+
+    --secondary: 35 25% 88%;
+    --secondary-foreground: 25 25% 13%;
+
+    --muted: 35 20% 89%;
+    --muted-foreground: 30 15% 42%;
+
+    --accent: 25 45% 34%;
+    --accent-foreground: 40 35% 95%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 22% 82%;
+    --input: 35 22% 82%;
+    --ring: 25 45% 34%;
+
+    --board-light: #f0e4c8;
+    --board-dark: #6b4a2e;
+    --board-shadow: 0 4px 24px rgba(40, 25, 10, 0.18);
+
+    --font-display: "Inter", system-ui, sans-serif;
+  }
+
+  .theme-board-contrast.dark {
+    --background: 25 22% 10%;
+    --background-subtle: 25 20% 12%;
+    --foreground: 42 30% 92%;
+
+    --card: 25 18% 13%;
+    --card-foreground: 42 30% 92%;
+    --popover: 25 18% 13%;
+    --popover-foreground: 42 30% 92%;
+
+    --primary: 35 45% 60%;
+    --primary-foreground: 25 30% 10%;
+
+    --secondary: 25 16% 18%;
+    --secondary-foreground: 42 30% 92%;
+
+    --muted: 25 14% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 35 45% 60%;
+    --accent-foreground: 25 30% 10%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 14% 20%;
+    --input: 25 14% 20%;
+    --ring: 35 45% 60%;
+
+    --board-light: #c9ae7e;
+    --board-dark: #4a3220;
+    --board-shadow: 0 4px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ============================================================
+   Base resets
+   ============================================================ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  /* Smooth color transition when switching theme or light/dark
+     mode, scoped to exactly the properties a swap touches so it
+     doesn't interfere with other hover/focus transitions. */
+  * {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    @apply rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsla(var(--muted-foreground), 0.4);
+  }
+}
+
+/* ============================================================
+   Utility classes
+   ============================================================ */
+@layer utilities {
+  /* Chess board pattern */
+  .board-shadow {
+    box-shadow: var(--board-shadow);
+  }
+
+  /* Prose inside lesson text blocks */
+  .lesson-prose h2 {
+    @apply text-xl font-semibold mt-6 mb-3 text-foreground;
+  }
+  .lesson-prose h3 {
+    @apply text-lg font-semibold mt-5 mb-2 text-foreground;
+  }
+  .lesson-prose p {
+    color: hsla(var(--foreground), 0.9);
+    @apply mb-4 leading-relaxed;
+  }
+  .lesson-prose ul {
+    @apply list-disc pl-6 mb-4 space-y-1;
+  }
+  .lesson-prose ol {
+    @apply list-decimal pl-6 mb-4 space-y-1;
+  }
+  .lesson-prose li {
+    color: hsla(var(--foreground), 0.9);
+    @apply leading-relaxed;
+  }
+  .lesson-prose strong {
+    @apply font-semibold text-foreground;
+  }
+  .lesson-prose em {
+    @apply italic;
+  }
+  .lesson-prose code {
+    @apply bg-muted px-1.5 py-0.5 rounded text-sm font-mono;
+  }
+  .lesson-prose blockquote {
+    border-left-color: hsla(var(--primary), 0.4);
+    @apply border-l-4 pl-4 italic text-muted-foreground my-4;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent;
+  }
+
+  /* Glass card effect */
+  .glass {
+    @apply bg-card/80 backdrop-blur-sm border border-border;
+  }
+}
